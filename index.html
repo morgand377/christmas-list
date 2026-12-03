@@ -96,7 +96,7 @@
 
   .notice{max-width:1180px;margin:18px auto 0;padding:0 20px}
   .notice div{background:#fff7e0;border:1px solid #f0dca0;color:#6d5512;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.5}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+  footer{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;padding:0 20px 44px;max-width:640px;margin:0 auto}
 
   @media (max-width:560px){
     .head-in{padding:28px 18px 32px}
@@ -122,7 +122,6 @@
 <div id="app" hidden>
   <header>
     <div class="head-in">
-      <div class="topline"><span class="eyebrow">🎄 Christmas 2026</span></div>
       <h1 id="pageTitle"></h1>
     </div>
   </header>
@@ -137,7 +136,7 @@
   </div>
 
   <main><div class="grid" id="grid"></div></main>
-  <footer>Merry Christmas! 🎁</footer>
+  <footer id="footer"></footer>
 </div>
 
 <!-- Purchase modal -->
@@ -292,6 +291,7 @@
   function start(){
     $("pageTitle").textContent = S.page_title; document.title = S.page_title;
     $("notice").textContent = S.notice;
+    $("footer").textContent = S.footer || "Merry Christmas! 🎁";
     document.querySelectorAll(".sbtn").forEach(b => b.addEventListener("click", () => {
       if (sortState.key === b.dataset.key) sortState.asc = !sortState.asc;
       else { sortState.key = b.dataset.key; sortState.asc = true; }

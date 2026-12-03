@@ -1,7 +1,8 @@
 // Generated from christmas-list.md by build.py. Don't edit by hand.
 window.SITE = {
-  "page_title": "Morgan's 2026 Christmas List",
+  "page_title": "Morgan's 2026 Christmas List 🎄",
   "notice": "If you are gracious enough to buy me something, please claim it so other people don't purchase it. Don't worry, I'm not gonna look, that's no fun.",
+  "footer": "You really don't have to feel obligated to get me anything at all but thanks! Merry Christmas! 🎁",
   "password_prompt": "This website is exposed to the full internet. To prevent random people from messing with it please enter the name of Morgan's fiancée.",
   "password": "Cassie"
 };
@@ -24,7 +25,7 @@ window.ITEMS = [
     "order": 2,
     "title": "Reolink PoE IP Camera",
     "subtitle": "Another camera for my house is always nice. Must be PoE (wired), NOT WiFi. Generic or used ones on eBay are totally fine.",
-    "price": 50.0,
+    "price": 40.0,
     "image": "images/02-reolink-camera.jpg",
     "price2": null,
     "url2": "",
@@ -36,8 +37,8 @@ window.ITEMS = [
     "id": "idea-3",
     "order": 3,
     "title": "adidas Kaptir 4.0 Shoes (Size 12.5)",
-    "subtitle": "Men's size 12.5",
-    "price": 90.0,
+    "subtitle": "Men's size 12.5. They're probably out of stock but you could text Cassie for sneaker ideas for me and if she approves you can get different ones.",
+    "price": 45.0,
     "image": "images/03-adidas-kaptir.jpg",
     "price2": null,
     "url2": "",
@@ -63,7 +64,7 @@ window.ITEMS = [
     "order": 5,
     "title": "Crimson Trace Laserguard Pro LL-803G (Light + Green Laser)",
     "subtitle": "I don't have a glock 43 yet but it'll be the next gun i buy",
-    "price": 349.97,
+    "price": 299.0,
     "image": "images/05-crimson-trace.jpg",
     "price2": null,
     "url2": "",
@@ -89,7 +90,7 @@ window.ITEMS = [
     "order": 7,
     "title": "Anker SOLIX C2000 Gen 2 Power Station",
     "subtitle": "solar battery for when hurricanes come",
-    "price": 699.0,
+    "price": 1199.0,
     "image": "images/07-anker-c2000.jpg",
     "price2": null,
     "url2": "",
@@ -115,7 +116,7 @@ window.ITEMS = [
     "order": 9,
     "title": "SaharaCase Keyboard Folio for iPad mini (A17 Pro)",
     "subtitle": "for my ipad",
-    "price": 99.99,
+    "price": 82.0,
     "image": "images/09-ipad-keyboard-case.jpg",
     "price2": null,
     "url2": "",
@@ -133,7 +134,7 @@ window.ITEMS = [
     "price2": null,
     "url2": "",
     "claimable": true,
-    "url": "https://brooklinen.com/products/super-plush-robe",
+    "url": "https://www.brooklinen.com/products/super-plush-robe?variant=42833991041114",
     "where": ""
   },
   {
@@ -179,9 +180,9 @@ window.ITEMS = [
   {
     "id": "idea-16",
     "order": 16,
-    "title": "A Box of Literally Nothing (+ $5 gift card)",
+    "title": "A Box of Literally Nothing",
     "subtitle": "A box of literally nothing, but the box is shaped like something that would make me laugh, like a sword-shaped box or a dumbbell-shaped box.. The experience of opening that is a gift in & of Itself",
-    "price": 5.0,
+    "price": 0.0,
     "image": "images/16-box-of-nothing.jpg",
     "price2": null,
     "url2": "",
