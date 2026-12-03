@@ -10,7 +10,7 @@ window.ITEMS = [
   {
     "id": "idea-1",
     "order": 1,
-    "title": "Govee Permanent Outdoor Lights Pro (100 ft)",
+    "title": "Outdoor Permanent Roof Lights",
     "subtitle": "lights for under my roofline",
     "price": 279.0,
     "image": "images/01-govee-lights.jpg",
@@ -36,7 +36,7 @@ window.ITEMS = [
   {
     "id": "idea-3",
     "order": 3,
-    "title": "adidas Kaptir 4.0 Shoes (Size 12.5)",
+    "title": "Sneakers",
     "subtitle": "Men's size 12.5. They're probably out of stock but you could text Cassie for sneaker ideas for me and if she approves you can get different ones.",
     "price": 45.0,
     "image": "images/03-adidas-kaptir.jpg",
@@ -49,7 +49,7 @@ window.ITEMS = [
   {
     "id": "idea-4",
     "order": 4,
-    "title": "Glock 43 (9mm)",
+    "title": "Glock 43",
     "subtitle": "Slim single-stack 9mm.",
     "price": 449.99,
     "image": "images/04-glock-43.jpg",
@@ -62,7 +62,7 @@ window.ITEMS = [
   {
     "id": "idea-5",
     "order": 5,
-    "title": "Crimson Trace Laserguard Pro LL-803G (Light + Green Laser)",
+    "title": "Light & Laser for Glock 43",
     "subtitle": "I don't have a glock 43 yet but it'll be the next gun i buy",
     "price": 299.0,
     "image": "images/05-crimson-trace.jpg",
@@ -88,7 +88,7 @@ window.ITEMS = [
   {
     "id": "idea-7",
     "order": 7,
-    "title": "Anker SOLIX C2000 Gen 2 Power Station",
+    "title": "Anker Solar Power Station",
     "subtitle": "solar battery for when hurricanes come",
     "price": 1199.0,
     "image": "images/07-anker-c2000.jpg",
@@ -101,7 +101,7 @@ window.ITEMS = [
   {
     "id": "idea-8",
     "order": 8,
-    "title": "FlexSolar 100W Foldable Solar Panel",
+    "title": "Emergency Solar Panels",
     "subtitle": "for power outages and hurricanes",
     "price": 109.99,
     "image": "images/08-flexsolar-panel.jpg",
@@ -114,7 +114,7 @@ window.ITEMS = [
   {
     "id": "idea-9",
     "order": 9,
-    "title": "SaharaCase Keyboard Folio for iPad mini (A17 Pro)",
+    "title": "iPad Keyboard Case",
     "subtitle": "for my ipad",
     "price": 82.0,
     "image": "images/09-ipad-keyboard-case.jpg",
@@ -127,7 +127,7 @@ window.ITEMS = [
   {
     "id": "idea-10",
     "order": 10,
-    "title": "Brooklinen Super-Plush Robe (Size XL)",
+    "title": "Soft Robe",
     "subtitle": "Someone gets me a robe almost every year and its kind of a tradition and I could always use another robe. you could buy this one or a different one but understand i'm a robe connoisseur",
     "price": 139.0,
     "image": "images/10-robe.jpg",
@@ -140,11 +140,11 @@ window.ITEMS = [
   {
     "id": "idea-11",
     "order": 11,
-    "title": "ProClip Angled Dash Mount for Dodge Charger (#854651)",
+    "title": "iPad Car Mount (part #1)",
     "subtitle": "Holds my iPad mini in my 2018 Charger, no drilling. **Needs BOTH parts.**",
     "price": 38.24,
     "image": "images/11-ipad-mount.jpg",
-    "title2": "ProClip Standard Holder for iPad mini 6th & 7th Gen (#711278)",
+    "title2": "iPad Car Mount (part #2)",
     "price2": 84.99,
     "url2": "https://www.proclipusa.com/product/standard-ipad-mini-holder",
     "claimable": true,
@@ -154,7 +154,7 @@ window.ITEMS = [
   {
     "id": "idea-12",
     "order": 12,
-    "title": "CRZ YOGA 2-in-1 Running Shorts with Liner (7\")",
+    "title": "Shorts",
     "subtitle": "The shorts I wear all the time. Black, size XL.",
     "price": 32.0,
     "image": "images/12-crz-shorts.jpg",
@@ -167,7 +167,7 @@ window.ITEMS = [
   {
     "id": "idea-15",
     "order": 15,
-    "title": "Logitech MX Master 4",
+    "title": "Computer Mouse",
     "subtitle": "computer mouse",
     "price": 119.99,
     "image": "images/15-mx-master-4.jpg",
@@ -193,7 +193,7 @@ window.ITEMS = [
   {
     "id": "idea-17",
     "order": 17,
-    "title": "Spigen GlasTR EZ Fit iPhone Air Screen Protector (2-Pack)",
+    "title": "Screen Protectors",
     "subtitle": "always need a screen protector because they always break",
     "price": 19.99,
     "image": "images/17-iphone-air-protector.jpg",
@@ -206,7 +206,7 @@ window.ITEMS = [
   {
     "id": "idea-18",
     "order": 18,
-    "title": "Spigen GlasTR EZ Fit iPad mini Screen Protector",
+    "title": "Ipad Screen Protectors",
     "subtitle": "for my ipad",
     "price": 19.99,
     "image": "images/18-ipad-mini-protector.jpg",
@@ -219,7 +219,7 @@ window.ITEMS = [
   {
     "id": "idea-19",
     "order": 19,
-    "title": "Amazon Basics Tri-Ply Stainless Steel Fry Pan (12\")",
+    "title": "Stainless Steel Pan",
     "subtitle": "I could always use more stainless pans. this one distributes heat the best out of all the ones ive tested",
     "price": 31.19,
     "image": "images/19-stainless-pan.jpg",
@@ -232,7 +232,7 @@ window.ITEMS = [
   {
     "id": "idea-20",
     "order": 20,
-    "title": "Spinning Whiskey Glasses, Fit for a King (Set of 4)",
+    "title": "Fancy Whiskey Glasses",
     "subtitle": "classy",
     "price": 27.99,
     "image": "images/20-whiskey-glass.jpg",
