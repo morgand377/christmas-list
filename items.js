@@ -241,5 +241,18 @@ window.ITEMS = [
     "claimable": true,
     "url": "https://a.co/d/00nkEJWr",
     "where": ""
+  },
+  {
+    "id": "idea-21",
+    "order": 21,
+    "title": "Portable Charger for Apple Watch",
+    "subtitle": "because my apple watch is always dying",
+    "price": 89.0,
+    "image": "images/21-apple-watch-charger.jpg",
+    "price2": null,
+    "url2": "",
+    "claimable": true,
+    "url": "https://a.co/d/0iAmeAJl",
+    "where": ""
   }
 ];
