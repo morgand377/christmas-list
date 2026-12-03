@@ -71,6 +71,10 @@
   .btn-buy:hover{background:#9a3026}
   .btn-undo{background:transparent;color:var(--muted);border:1px solid var(--line)}
   .btn-undo:hover{background:#f1ebde;color:var(--ink)}
+  .title2{font-size:15px;margin-top:-2px}
+  .subtitle strong{color:var(--ink);font-weight:700}
+  .price .plus{color:var(--muted);font-weight:500;margin:0 2px}
+  .multi{background:#f4efe3;border:1px dashed #d9cdb3;color:var(--muted);border-radius:12px;padding:12px;font-size:14px;text-align:center}
   .bought{background:#e8f1ea;border:1px solid #cfe2d5;color:var(--green);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
   .card.is-bought .img img{opacity:.55;filter:grayscale(.4)}
 
@@ -158,6 +162,9 @@
   const S = window.SITE, ITEMS = window.ITEMS;
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const total = it => (it.price == null && it.price2 == null) ? null : (it.price || 0) + (it.price2 || 0);
+  const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const link = (url, text) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
   const money = n => "$" + (Number.isInteger(n) ? n.toLocaleString() : n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}));
 
   /* ---------- Gate ---------- */
@@ -220,7 +227,7 @@
   function sorted(){
     const list = ITEMS.slice(), d = sortState.asc ? 1 : -1;
     if (sortState.key === "alpha") list.sort((a,b) => d * a.title.localeCompare(b.title));
-    else list.sort((a,b) => (a.price == null) - (b.price == null) || d * ((a.price ?? 0) - (b.price ?? 0)));
+    else list.sort((a,b) => (total(a) == null) - (total(b) == null) || d * ((total(a) ?? 0) - (total(b) ?? 0)));
     return list;
   }
   function render(){
@@ -230,19 +237,26 @@
       const img = it.image
         ? `<img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'🎁'}))">`
         : `<div class="ph">🎁</div>`;
-      const media = it.url ? `<a class="img" href="${esc(it.url)}" target="_blank" rel="noopener">${img}${p?'<span class="badge">✓ Purchased</span>':''}</a>`
-                           : `<div class="img">${img}${p?'<span class="badge">✓ Purchased</span>':''}</div>`;
-      const title = it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+      const media = it.url ? `<a class="img" href="${esc(it.url)}" target="_blank" rel="noopener">${img}${p&&it.claimable?'<span class="badge">✓ Purchased</span>':''}</a>`
+                           : `<div class="img">${img}${p&&it.claimable?'<span class="badge">✓ Purchased</span>':''}</div>`;
+      const title = link(it.url, it.title);
+      const title2 = it.title2 ? `<h2 class="title title2">${link(it.url2, it.title2)}</h2>` : "";
+      const priceHtml = it.price2 != null
+        ? `${it.price != null ? money(it.price) : ""} <span class="plus">+</span> ${money(it.price2)}`
+        : (it.price != null ? money(it.price) : "");
       const who = p ? (p.anonymous || !p.name ? "Someone (they told me to bug off)" : esc(p.name)) : "";
-      const action = p
+      const action = !it.claimable
+        ? `<div class="multi">🎁 No need to claim this one. More than one is welcome!</div>`
+        : p
         ? `<div class="bought">🎁 Purchased by ${who}</div><button class="btn btn-undo" data-undo="${esc(it.id)}">Mark as unpurchased</button>`
         : `<button class="btn btn-buy" data-buy="${esc(it.id)}">I purchased this</button>`;
-      return `<article class="card${p?' is-bought':''}">${media}
+      return `<article class="card${p&&it.claimable?' is-bought':''}">${media}
         <div class="body">
           <h2 class="title">${title}</h2>
+          ${title2}
           ${it.where ? `<div class="where">📍 ${esc(it.where)}</div>` : ""}
-          ${it.subtitle ? `<p class="subtitle">${esc(it.subtitle)}</p>` : ""}
-          ${it.price != null ? `<div class="price">${money(it.price)}</div>` : `<div class="price"></div>`}
+          ${it.subtitle ? `<p class="subtitle">${rich(it.subtitle)}</p>` : ""}
+          <div class="price">${priceHtml}</div>
           ${action}
         </div></article>`;
     }).join("");
