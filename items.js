@@ -2,7 +2,7 @@
 window.SITE = {
   "page_title": "Morgan's 2026 Christmas List",
   "notice": "If you are gracious enough to buy me something, please claim it so other people don't purchase it. Don't worry, I'm not gonna look, that's no fun.",
-  "password_prompt": "This website is password protected from everyone on the internet. To continue please enter the name of Morgan's fiancée.",
+  "password_prompt": "This website is exposed to the full internet. To prevent random people from messing with it please enter the name of Morgan's fiancée.",
   "password": "Cassie"
 };
 window.ITEMS = [
@@ -11,12 +11,12 @@ window.ITEMS = [
     "order": 1,
     "title": "Govee Permanent Outdoor Lights Pro (100 ft)",
     "subtitle": "lights for under my roofline",
-    "price": 439.99,
+    "price": 279.0,
     "image": "images/01-govee-lights.jpg",
     "price2": null,
     "url2": "",
     "claimable": true,
-    "url": "https://www.bestbuy.com/product/govee-100ft-black-permanent-outdoor-string-lights-pro/J3R84LT5K6",
+    "url": "https://a.co/d/0jcbuK19",
     "where": ""
   },
   {
@@ -62,7 +62,7 @@ window.ITEMS = [
     "id": "idea-5",
     "order": 5,
     "title": "Crimson Trace Laserguard Pro LL-803G (Light + Green Laser)",
-    "subtitle": "I don't have a glock 43 yet but I plan on getting one",
+    "subtitle": "I don't have a glock 43 yet but it'll be the next gun i buy",
     "price": 349.97,
     "image": "images/05-crimson-trace.jpg",
     "price2": null,
@@ -127,7 +127,7 @@ window.ITEMS = [
     "id": "idea-10",
     "order": 10,
     "title": "Brooklinen Super-Plush Robe (Size XL)",
-    "subtitle": "Someone gets me a robe almost every year and its kind of a tradition and I could always use another robe",
+    "subtitle": "Someone gets me a robe almost every year and its kind of a tradition and I could always use another robe. you could buy this one or a different one but understand i'm a robe connoisseur",
     "price": 139.0,
     "image": "images/10-robe.jpg",
     "price2": null,
@@ -141,7 +141,7 @@ window.ITEMS = [
     "order": 11,
     "title": "ProClip Angled Dash Mount for Dodge Charger (#854651)",
     "subtitle": "Holds my iPad mini in my 2018 Charger, no drilling. **Needs BOTH parts.**",
-    "price": 44.99,
+    "price": 38.24,
     "image": "https://cdn.shopify.com/s/files/1/0362/1781/5179/files/854651_640e2059-c506-4999-8e9c-50e032bdfcb6.jpg",
     "title2": "ProClip Standard Holder for iPad mini 6th & 7th Gen (#711278)",
     "price2": 84.99,
@@ -180,7 +180,7 @@ window.ITEMS = [
     "id": "idea-16",
     "order": 16,
     "title": "A Box of Literally Nothing (+ $5 gift card)",
-    "subtitle": "A box of literally nothing, but the box is shaped like something that would get me excited, like a sword-shaped box or a dumbbell-shaped box... and it has like a $5 gift card inside. I'd honestly consider that experience a gift.",
+    "subtitle": "A box of literally nothing, but the box is shaped like something that would make me laugh, like a sword-shaped box or a dumbbell-shaped box.. The experience of opening that is a gift in & of Itself",
     "price": 5.0,
     "image": "images/16-box-of-nothing.jpg",
     "price2": null,

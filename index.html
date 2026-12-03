@@ -146,8 +146,8 @@
     <h3 id="mTitle">Nice, you got it!</h3>
     <p class="for" id="mFor"></p>
     <label for="buyerName">Your name</label>
-    <input type="text" id="buyerName" maxlength="40" placeholder="So others know who's covering it">
-    <label class="check"><input type="checkbox" id="anon"> Bug off. I'm not putting my name.</label>
+    <input type="text" id="buyerName" maxlength="40" placeholder="Your first name">
+    <label class="check"><input type="checkbox" id="anon"> No thanks, I don't feel like it</label>
     <div class="row">
       <button type="button" class="btn btn-undo" id="mCancel">Cancel</button>
       <button type="submit" class="btn btn-save" id="mSave" disabled>Mark as purchased</button>
@@ -244,12 +244,12 @@
       const priceHtml = it.price2 != null
         ? `${it.price != null ? money(it.price) : ""} <span class="plus">+</span> ${money(it.price2)}`
         : (it.price != null ? money(it.price) : "");
-      const who = p ? (p.anonymous || !p.name ? "Someone (they told me to bug off)" : esc(p.name)) : "";
+      const who = p ? (p.anonymous || !p.name ? "Someone (name hidden)" : esc(p.name)) : "";
       const action = !it.claimable
-        ? `<div class="multi">🎁 No need to claim this one. More than one is welcome!</div>`
+        ? ""
         : p
         ? `<div class="bought">🎁 Purchased by ${who}</div><button class="btn btn-undo" data-undo="${esc(it.id)}">Mark as unpurchased</button>`
-        : `<button class="btn btn-buy" data-buy="${esc(it.id)}">I purchased this</button>`;
+        : `<button class="btn btn-buy" data-buy="${esc(it.id)}">Claim Item</button>`;
       return `<article class="card${p&&it.claimable?' is-bought':''}">${media}
         <div class="body">
           <h2 class="title">${title}</h2>
@@ -269,7 +269,7 @@
   const valid = () => save.disabled = !(anon.checked || name.value.trim());
   function openModal(id){
     current = id; const it = ITEMS.find(i => i.id === id);
-    $("mFor").textContent = `Marking “${it.title}” as purchased so nobody doubles up.`;
+    $("mFor").textContent = "Mark this Item as purchased so other people don't buy it too";
     name.value = store.get("xmas2026-name") || ""; anon.checked = false; name.disabled = false; valid();
     $("modal").classList.add("open"); setTimeout(() => name.focus(), 50);
   }
