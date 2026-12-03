@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Morgan's 2026 Christmas List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7; --card:#fffdf8; --ink:#1d2420; --muted:#6b726d; --line:#e4dccb;
+    --green:#1f4d3a; --green-2:#2c6a50; --red:#b23a2e; --gold:#c9a24a;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* ---------- Password gate ---------- */
+  #gate{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  #gate .box{background:#2b2b2b;color:#eee;border-radius:16px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}
+  #gate .lock{font-size:28px;margin-bottom:8px}
+  #gate p{margin:0 0 18px;line-height:1.5;color:#d6d6d6}
+  #gate input{width:100%;padding:14px 16px;border-radius:10px;border:1px solid #555;background:#1c1c1c;color:#fff;font-size:16px;outline:none}
+  #gate input:focus{border-color:#999}
+  #gate button{margin-top:12px;width:100%;padding:14px;border:0;border-radius:10px;background:#e9e9e9;color:#111;font-weight:600;font-size:16px}
+  #gate .err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px}
+  .shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+
+  /* ---------- Header ---------- */
+  header{background:var(--green);color:#fdf8ee;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 18px,#fdf8ee 18px 36px)}
+  .head-in{max-width:1180px;margin:0 auto;padding:38px 20px 40px}
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#cfe3d6;font-weight:600}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 14px;font-weight:700}
+  .sub{max-width:720px;margin:0;line-height:1.6;color:#e6efe8;font-size:16px}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{max-width:1180px;margin:0 auto;padding:22px 20px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .sort{display:flex;gap:8px;margin-left:auto}
+  .sbtn{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:52px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:16px;transition:all .15s}
+  .sbtn:hover{border-color:#cfc5b0;color:var(--ink)}
+  .sbtn.on{background:var(--green);border-color:var(--green);color:#fff}
+  .sbtn .arr{font-size:15px}
+
+  /* ---------- Grid & cards ---------- */
+  main{max-width:1180px;margin:0 auto;padding:10px 20px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(31,77,58,.06);transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 14px 32px rgba(31,77,58,.1)}
+  .img{aspect-ratio:1/1;background:#fff;display:block;position:relative;border-bottom:1px solid var(--line)}
+  .img img{width:100%;height:100%;object-fit:contain;display:block}
+  .img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#f3ece0,#fbf7ef)}
+  .badge{position:absolute;top:12px;left:12px;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .title{font-weight:700;font-size:17px;line-height:1.3;margin:0}
+  .title a{text-decoration:none}
+  .title a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+  .title a::after{content:" ↗";color:var(--muted);font-weight:500;font-size:14px}
+  .where{font-size:13px;color:var(--green-2);font-weight:600}
+  .subtitle{font-size:14px;line-height:1.5;color:var(--muted);margin:0;font-weight:400}
+  .price{font-weight:700;font-size:18px;color:var(--green);margin-top:auto;padding-top:6px}
+  .btn{border:0;border-radius:12px;padding:13px 14px;font-weight:600;font-size:15px;width:100%;transition:background .15s}
+  .btn-buy{background:var(--red);color:#fff}
+  .btn-buy:hover{background:#9a3026}
+  .btn-undo{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .btn-undo:hover{background:#f1ebde;color:var(--ink)}
+  .bought{background:#e8f1ea;border:1px solid #cfe2d5;color:var(--green);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+  .card.is-bought .img img{opacity:.55;filter:grayscale(.4)}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(15,22,18,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+  .modal.open{display:flex}
+  .sheet{background:var(--card);border-radius:18px;max-width:420px;width:100%;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .sheet h3{font-family:Fraunces,Georgia,serif;font-size:24px;margin:0 0 6px}
+  .sheet .for{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.4}
+  .sheet label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+  .sheet input[type=text]{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);font-size:16px;background:#fff}
+  .sheet input[type=text]:disabled{background:#f1ede4;color:#999}
+  .check{display:flex;gap:10px;align-items:center;margin:14px 0 20px;font-size:15px;cursor:pointer}
+  .check input{width:20px;height:20px;accent-color:var(--green)}
+  .row{display:flex;gap:10px}
+  .row .btn{flex:1}
+  .btn-save{background:var(--green);color:#fff}
+  .btn-save:disabled{opacity:.45;cursor:not-allowed}
+
+  .notice{max-width:1180px;margin:18px auto 0;padding:0 20px}
+  .notice div{background:#fff7e0;border:1px solid #f0dca0;color:#6d5512;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.5}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+
+  @media (max-width:560px){
+    .head-in{padding:28px 18px 32px}
+    .grid{grid-template-columns:1fr;gap:18px}
+    .toolbar{padding:18px 18px 4px}
+    main{padding:8px 18px 48px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Password gate -->
+<div id="gate">
+  <form class="box" id="gateForm" autocomplete="off">
+    <div class="lock">🔒</div>
+    <p id="gatePrompt"></p>
+    <input id="gateInput" type="password" placeholder="Enter the name" aria-label="Password">
+    <button type="submit">Continue</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="head-in">
+      <div class="topline"><span class="eyebrow">🎄 Christmas 2026</span></div>
+      <h1 id="pageTitle"></h1>
+    </div>
+  </header>
+
+  <div class="notice"><div id="notice"></div></div>
+
+  <div class="toolbar">
+    <div class="sort" role="group" aria-label="Sort">
+      <button type="button" class="sbtn" data-key="alpha" title="Sort alphabetically">A<span class="arr">↑</span></button>
+      <button type="button" class="sbtn" data-key="price" title="Sort by price">$<span class="arr">↑</span></button>
+    </div>
+  </div>
+
+  <main><div class="grid" id="grid"></div></main>
+  <footer>Merry Christmas! 🎁</footer>
+</div>
+
+<!-- Purchase modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <form class="sheet" id="buyForm">
+    <h3 id="mTitle">Nice, you got it!</h3>
+    <p class="for" id="mFor"></p>
+    <label for="buyerName">Your name</label>
+    <input type="text" id="buyerName" maxlength="40" placeholder="So others know who's covering it">
+    <label class="check"><input type="checkbox" id="anon"> Bug off. I'm not putting my name.</label>
+    <div class="row">
+      <button type="button" class="btn btn-undo" id="mCancel">Cancel</button>
+      <button type="submit" class="btn btn-save" id="mSave" disabled>Mark as purchased</button>
+    </div>
+  </form>
+</div>
+
+<script src="items.js"></script>
+<script src="config.js"></script>
+<script>
+(() => {
+  const S = window.SITE, ITEMS = window.ITEMS;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money = n => "$" + (Number.isInteger(n) ? n.toLocaleString() : n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+  /* ---------- Gate ---------- */
+  const KEY = "xmas2026-unlocked";
+  const store = { get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}} };
+  $("gatePrompt").textContent = S.password_prompt;
+  const unlock = () => { $("gate").remove(); $("app").hidden = false; start(); };
+  function initGate(){
+  if (store.get(KEY) === "1") unlock();
+  else {
+    $("gateInput").focus();
+    $("gateForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if ($("gateInput").value.trim().toLowerCase() === S.password.trim().toLowerCase()) { store.set(KEY,"1"); unlock(); }
+      else {
+        $("gateErr").textContent = "Nope, that's not it. Try again.";
+        const b = $("gateForm"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+        $("gateInput").select();
+      }
+    });
+  }
+  }
+
+  /* ---------- Purchases storage (Supabase if configured, else this browser) ---------- */
+  const SB = window.SUPABASE_URL && window.SUPABASE_ANON_KEY;
+  const H = SB ? Object.assign({apikey: window.SUPABASE_ANON_KEY, "Content-Type":"application/json"},
+    window.SUPABASE_ANON_KEY.startsWith("sb_") ? {} : {Authorization: "Bearer " + window.SUPABASE_ANON_KEY}) : null;
+  const LKEY = "xmas2026-purchases";
+  const api = {
+    async all(){
+      if (!SB) { try { return JSON.parse(store.get(LKEY) || "{}"); } catch { return {}; } }
+      const r = await fetch(`${window.SUPABASE_URL}/rest/v1/purchases?select=*`, {headers:H});
+      if (!r.ok) throw new Error("load failed");
+      const map = {}; (await r.json()).forEach(p => map[p.item_id] = p); return map;
+    },
+    async mark(id, name, anonymous){
+      const row = {item_id:id, name: anonymous ? null : name, anonymous, purchased_at:new Date().toISOString()};
+      if (!SB) { const m = await api.all(); m[id] = row; store.set(LKEY, JSON.stringify(m)); return; }
+      const r = await fetch(`${window.SUPABASE_URL}/rest/v1/purchases`, {method:"POST", headers:{...H, Prefer:"resolution=merge-duplicates"}, body:JSON.stringify(row)});
+      if (!r.ok) throw new Error("save failed");
+    },
+    async unmark(id){
+      if (!SB) { const m = await api.all(); delete m[id]; store.set(LKEY, JSON.stringify(m)); return; }
+      const r = await fetch(`${window.SUPABASE_URL}/rest/v1/purchases?item_id=eq.${encodeURIComponent(id)}`, {method:"DELETE", headers:H});
+      if (!r.ok) throw new Error("delete failed");
+    }
+  };
+
+  /* ---------- Render ---------- */
+  let purchases = {};
+  const sortState = {key:"price", asc:true};
+  function paintSort(){
+    document.querySelectorAll(".sbtn").forEach(b => {
+      const on = b.dataset.key === sortState.key;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+      b.querySelector(".arr").textContent = on && !sortState.asc ? "↓" : "↑";
+    });
+  }
+  function sorted(){
+    const list = ITEMS.slice(), d = sortState.asc ? 1 : -1;
+    if (sortState.key === "alpha") list.sort((a,b) => d * a.title.localeCompare(b.title));
+    else list.sort((a,b) => (a.price == null) - (b.price == null) || d * ((a.price ?? 0) - (b.price ?? 0)));
+    return list;
+  }
+  function render(){
+    const list = sorted();
+    $("grid").innerHTML = list.map(it => {
+      const p = purchases[it.id];
+      const img = it.image
+        ? `<img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'🎁'}))">`
+        : `<div class="ph">🎁</div>`;
+      const media = it.url ? `<a class="img" href="${esc(it.url)}" target="_blank" rel="noopener">${img}${p?'<span class="badge">✓ Purchased</span>':''}</a>`
+                           : `<div class="img">${img}${p?'<span class="badge">✓ Purchased</span>':''}</div>`;
+      const title = it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+      const who = p ? (p.anonymous || !p.name ? "Someone (they told me to bug off)" : esc(p.name)) : "";
+      const action = p
+        ? `<div class="bought">🎁 Purchased by ${who}</div><button class="btn btn-undo" data-undo="${esc(it.id)}">Mark as unpurchased</button>`
+        : `<button class="btn btn-buy" data-buy="${esc(it.id)}">I purchased this</button>`;
+      return `<article class="card${p?' is-bought':''}">${media}
+        <div class="body">
+          <h2 class="title">${title}</h2>
+          ${it.where ? `<div class="where">📍 ${esc(it.where)}</div>` : ""}
+          ${it.subtitle ? `<p class="subtitle">${esc(it.subtitle)}</p>` : ""}
+          ${it.price != null ? `<div class="price">${money(it.price)}</div>` : `<div class="price"></div>`}
+          ${action}
+        </div></article>`;
+    }).join("");
+  }
+  async function refresh(){ try { purchases = await api.all(); render(); } catch(e) { console.warn("Couldn't load purchases", e); } }
+
+  /* ---------- Modal ---------- */
+  let current = null;
+  const name = $("buyerName"), anon = $("anon"), save = $("mSave");
+  const valid = () => save.disabled = !(anon.checked || name.value.trim());
+  function openModal(id){
+    current = id; const it = ITEMS.find(i => i.id === id);
+    $("mFor").textContent = `Marking “${it.title}” as purchased so nobody doubles up.`;
+    name.value = store.get("xmas2026-name") || ""; anon.checked = false; name.disabled = false; valid();
+    $("modal").classList.add("open"); setTimeout(() => name.focus(), 50);
+  }
+  const closeModal = () => { $("modal").classList.remove("open"); current = null; };
+  name.addEventListener("input", valid);
+  anon.addEventListener("change", () => { name.disabled = anon.checked; valid(); });
+  $("mCancel").addEventListener("click", closeModal);
+  $("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  $("buyForm").addEventListener("submit", async e => {
+    e.preventDefault(); if (save.disabled || !current) return;
+    save.disabled = true; save.textContent = "Saving…";
+    try {
+      if (!anon.checked) store.set("xmas2026-name", name.value.trim());
+      await api.mark(current, name.value.trim(), anon.checked); closeModal(); await refresh();
+    } catch { alert("Couldn't save that. Check your connection and try again."); }
+    save.textContent = "Mark as purchased"; valid();
+  });
+
+  function start(){
+    $("pageTitle").textContent = S.page_title; document.title = S.page_title;
+    $("notice").textContent = S.notice;
+    document.querySelectorAll(".sbtn").forEach(b => b.addEventListener("click", () => {
+      if (sortState.key === b.dataset.key) sortState.asc = !sortState.asc;
+      else { sortState.key = b.dataset.key; sortState.asc = true; }
+      paintSort(); render();
+    }));
+    paintSort();
+    $("grid").addEventListener("click", async e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.buy) openModal(b.dataset.buy);
+      if (b.dataset.undo) {
+        const it = ITEMS.find(i => i.id === b.dataset.undo);
+        if (!confirm(`Mark “${it.title}” as NOT purchased?`)) return;
+        try { await api.unmark(b.dataset.undo); await refresh(); } catch { alert("Couldn't update that. Try again."); }
+      }
+    });
+    render(); refresh();
+    if (SB) setInterval(refresh, 20000);
+  }
+
+  initGate();
+})();
+</script>
+</body>
+</html>
